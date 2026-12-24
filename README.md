@@ -1,3 +1,26 @@
+# Adaptive Orion
+
+A latency- and load-aware extension of Orion for dynamic DNN workloads.
+
+## Project Documentation
+
+- [Adaptive Orion: Design and Reproduction Guide](reproducibility/README.md)
+- [Experimental Results](reproducibility/results/)
+- [Evaluation Figures](reproducibility/plots/)
+- [Adaptive Controller Implementation](benchmarking/benchmark_suite/adaptive_budget.py)
+
+## Key Results
+
+Under three moderate dynamic workload trials, Adaptive V3:
+
+- Reduced mean HP P99 latency by 10.1% compared with Adaptive V2.
+- Maintained comparable BE training throughput.
+- Improved overall P99 SLO passes from 2/3 to 3/3.
+
+---
+
+## Original Orion Documentation
+
 # Orion
 
 Orion is a fine-grained scheduler for interference-free GPU sharing across ML workloads. It is based on our EuroSys'24 paper "Orion: Interference-aware, Fine-grained GPU Sharing for ML Applications".
