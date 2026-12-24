@@ -216,7 +216,236 @@ bash /workspace/run_baseline.sh
 bash /workspace/run_dynamic.sh
 ```
 
-### Evaluate Adaptive V3
+### Evaluate Adaptive V3 (Standalone Demo)
+
+This section demonstrates Adaptive V3 independently,
+without running the fixed-threshold baselines or Adaptive V1/V2.
+
+#### Step 1: Start the Docker container
+
+On the host machine, navigate to the project directory:
+
+```bash
+cd ~/adaptive-orion-project
+
+sudo docker images
+```
+
+Verify that the prepared `adaptive-orion-env:v1` image exists.
+
+Start a new Docker container:
+
+```bash
+sudo docker run --rm -it \
+    --name adaptive-orion-demo \
+    --gpus all \
+    --shm-size=4g \
+    -v "$PWD/orion:/root/orion" \
+    -v "$PWD:/workspace" \
+    -w /root/orion \
+    adaptive-orion-env:v1 \
+    bash
+```
+
+Alternatively, reuse the existing experiment container if it
+is available on the original host.
+
+The prepared image is required for this procedure and is not
+distributed in this repository. The restore instructions above
+must also have been completed if using a newly cloned repository.
+
+#### Step 2: Verify the environment
+
+Inside the Docker container:
+
+```bash
+nvidia-smi
+
+python3 -c "import torch; print(torch.__version__); print(torch.cuda.is_available())"
+
+ls -lh /workspace/configs/dynamic_moderate/
+```
+
+Expected PyTorch version and CUDA availability:
+
+```text
+2.6.0+cu126
+True
+```
+
+#### Step 3: Compile the scheduler
+
+```bash
+cd /root/orion
+
+if [ ! -e /orion ]; then
+    ln -s /root/orion /orion
+fi
+
+python3 -m pip install -e .
+
+bash -e compile.sh
+```
+
+Verify that the adaptive scheduler interface is available:
+
+```bash
+nm -D src/scheduler/scheduler_eval.so \
+    | grep orion_set_be_duration_ns
+```
+
+#### Step 4: Run Adaptive V3 only
+
+```bash
+cd /root/orion
+
+mkdir -p /workspace/results
+
+RUN_DIR=$(mktemp -d /workspace/results/demo_v3.XXXXXX)
+
+ROOT=/root/orion
+
+PRELOAD="$ROOT/src/cuda_capture/libinttemp.so"
+PRELOAD="$PRELOAD:/usr/local/lib/python3.10/dist-packages/nvidia/cudnn/lib/libcudnn.so.9"
+PRELOAD="$PRELOAD:/usr/local/lib/python3.10/dist-packages/nvidia/cublas/lib/libcublasLt.so.12"
+PRELOAD="$PRELOAD:/usr/local/lib/python3.10/dist-packages/nvidia/cublas/lib/libcublas.so.12"
+
+(
+    set -o pipefail
+
+    cd "$RUN_DIR"
+
+    timeout -k 5s 120s env \
+        ORION_ADAPTIVE=1 \
+        ORION_CONTROLLER=v3 \
+        ORION_SLO_MS=15 \
+        ORION_INITIAL_DEPTH_NS=250000 \
+        ORION_HP_CLIENT=1 \
+        PYTHONPATH="$ROOT" \
+        LD_PRELOAD="$PRELOAD" \
+        python3 -u "$ROOT/benchmarking/launch_jobs.py" \
+        --algo orion \
+        --config_file /workspace/configs/dynamic_moderate/mixed.json \
+        --orion_max_be_duration 250000 \
+        2>&1 | tee run.log
+)
+
+STATUS=$?
+
+echo "Exit code: $STATUS"
+echo "Results: $RUN_DIR"
+```
+
+Exit code `0` indicates that the benchmark completed successfully.
+
+#### Step 5: Observe the adaptive scheduling behavior
+
+During execution, the controller prints messages containing:
+
+- Number of observed HP requests.
+- Estimated HP arrival rate.
+- Current workload regime.
+- Previous and updated BE duration thresholds.
+
+For example, an illustrative output is:
+
+```text
+[ADAPTIVE V3] Requests=26, RPS=51.2, Mode=low, Threshold=250->1000us
+[ADAPTIVE V3] Requests=126, RPS=48.5, Mode=low, Threshold=1000->1250us
+[ADAPTIVE V3] Requests=270, RPS=95.4, Mode=high, Threshold=1500->50us
+```
+
+These values are illustrative. Actual measurements may vary.
+
+Display the controller history from the experiment log:
+
+```bash
+grep "\[ADAPTIVE V3\]" "$RUN_DIR/run.log"
+```
+
+#### Step 6: Display the final experimental results
+
+```bash
+ls -lh "$RUN_DIR"
+
+echo "===== BE Training ====="
+cat "$RUN_DIR/client_0.json"
+
+echo
+echo "===== HP Inference ====="
+cat "$RUN_DIR/client_1.json"
+echo
+```
+
+The expected output files are:
+
+| File | Description |
+|---|---|
+| client_0.json | BE training throughput |
+| client_1.json | HP inference latency and throughput |
+| adaptive_history.json | Controller decisions and threshold history |
+| client_1_latencies.json | Individual HP request latencies |
+| run.log | Complete experiment log |
+
+Check whether the overall HP P99 latency satisfies the SLO:
+
+```bash
+python3 - "$RUN_DIR" <<'DEMO_PY'
+import json
+import sys
+from pathlib import Path
+
+path = Path(sys.argv[1])
+
+be = json.loads((path / "client_0.json").read_text())
+hp = json.loads((path / "client_1.json").read_text())
+
+slo = 15.0
+p99 = hp["p99_latency"]
+
+print(f"BE throughput: {be['throughput']:.3f} iter/s")
+print(f"HP P50 latency: {hp['p50_latency']:.3f} ms")
+print(f"HP P95 latency: {hp['p95_latency']:.3f} ms")
+print(f"HP P99 latency: {p99:.3f} ms")
+print(f"HP throughput: {hp['throughput']:.3f} req/s")
+print(f"SLO target: {slo:.1f} ms")
+print("SLO status:", "PASS" if p99 <= slo else "FAIL")
+DEMO_PY
+```
+
+The SLO refers to overall P99 latency. Temporary rolling
+P99 violations may still occur during the experiment.
+
+#### Demo configuration
+
+| Parameter | Value |
+|---|---|
+| Controller | Adaptive V3 |
+| HP model | ResNet-50 inference |
+| HP batch size | 4 |
+| BE model | ResNet-50 training |
+| BE batch size | 32 |
+| SLO | 15 ms |
+| Initial BE threshold | 250 us |
+| Offered HP load | 50 / 110 requests/s |
+| High-load threshold | 50 us |
+| Low-load reset threshold | 1000 us |
+| High-load boundary | 90 requests/s |
+| Low-load boundary | 70 requests/s |
+
+#### Step 7: Exit the container
+
+```bash
+exit
+```
+
+Experimental results are preserved on the host through the
+bind-mounted `/workspace/results` directory.
+
+#### Full comparison (optional)
+
+To evaluate the fixed-threshold baselines and Adaptive V1,
+V2 and V3 together, run:
 
 ```bash
 bash /workspace/run_v3_eval.sh \
