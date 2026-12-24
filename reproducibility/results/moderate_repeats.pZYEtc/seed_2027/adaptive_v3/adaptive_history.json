@@ -1,0 +1,182 @@
+[
+    {
+        "request_count": 26,
+        "p99_ms": 18.752403259277337,
+        "old_threshold_us": 250.0,
+        "threshold_us": 1000.0,
+        "estimated_rps": 67.45449001411392,
+        "regime": "low",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 126,
+        "p99_ms": 10.880334377288822,
+        "old_threshold_us": 1000.0,
+        "threshold_us": 1250.0,
+        "estimated_rps": 65.4607610377822,
+        "regime": "low",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 226,
+        "p99_ms": 8.761074542999271,
+        "old_threshold_us": 1250.0,
+        "threshold_us": 1500.0,
+        "estimated_rps": 59.052181224400606,
+        "regime": "low",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 273,
+        "p99_ms": 11.715481281280521,
+        "old_threshold_us": 1500.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 94.81292870693038,
+        "regime": "high",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 301,
+        "p99_ms": 11.2526535987854,
+        "old_threshold_us": 50.0,
+        "threshold_us": 1000.0,
+        "estimated_rps": 67.38660462964152,
+        "regime": "low",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 343,
+        "p99_ms": 13.636403083801268,
+        "old_threshold_us": 1000.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 94.34646080204425,
+        "regime": "high",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 443,
+        "p99_ms": 10.549290180206313,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 105.34026911307612,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 543,
+        "p99_ms": 9.62565898895264,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 101.99312313670562,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 643,
+        "p99_ms": 9.855895042419435,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 132.44127725522242,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 743,
+        "p99_ms": 13.537313938140871,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 122.81643290093994,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 811,
+        "p99_ms": 11.269307136535645,
+        "old_threshold_us": 50.0,
+        "threshold_us": 1000.0,
+        "estimated_rps": 68.72789527637295,
+        "regime": "low",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 911,
+        "p99_ms": 13.282663822174072,
+        "old_threshold_us": 1000.0,
+        "threshold_us": 1000.0,
+        "estimated_rps": 42.08162320152727,
+        "regime": "low",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 1011,
+        "p99_ms": 9.637401103973396,
+        "old_threshold_us": 1000.0,
+        "threshold_us": 1250.0,
+        "estimated_rps": 39.01336999369357,
+        "regime": "low",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 1069,
+        "p99_ms": 9.382159709930427,
+        "old_threshold_us": 1250.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 94.25529332979771,
+        "regime": "high",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 1169,
+        "p99_ms": 14.472315311431888,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 106.7634340614306,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 1184,
+        "p99_ms": 14.472315311431888,
+        "old_threshold_us": 50.0,
+        "threshold_us": 1000.0,
+        "estimated_rps": 60.30367615851155,
+        "regime": "low",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 1234,
+        "p99_ms": 10.007982254028315,
+        "old_threshold_us": 1000.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 91.38028699260819,
+        "regime": "high",
+        "reason": "load_change"
+    },
+    {
+        "request_count": 1334,
+        "p99_ms": 12.168979644775401,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 145.11776729973192,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 1434,
+        "p99_ms": 12.572226524353036,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 109.98360592116786,
+        "regime": "high",
+        "reason": "latency_feedback"
+    },
+    {
+        "request_count": 1534,
+        "p99_ms": 16.153314113616943,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0,
+        "estimated_rps": 139.72294621489525,
+        "regime": "high",
+        "reason": "latency_feedback"
+    }
+]

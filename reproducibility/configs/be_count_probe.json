@@ -1,0 +1,16 @@
+[
+    {
+        "arch": "resnet50",
+        "kernel_file": "/workspace/configs/be_count_probe_profile.csv",
+        "num_kernels": 1000,
+        "num_iters": 20,
+        "args": {
+            "model_name": "resnet50",
+            "batchsize": 32,
+            "rps": 0,
+            "uniform": false,
+            "dummy_data": true,
+            "train": true
+        }
+    }
+]

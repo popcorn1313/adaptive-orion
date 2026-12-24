@@ -1,0 +1,98 @@
+[
+    {
+        "request_count": 100,
+        "p99_ms": 15.862703323364274,
+        "old_threshold_us": 250.0,
+        "threshold_us": 125.0
+    },
+    {
+        "request_count": 200,
+        "p99_ms": 7.524232864379883,
+        "old_threshold_us": 125.0,
+        "threshold_us": 375.0
+    },
+    {
+        "request_count": 300,
+        "p99_ms": 11.192357540130617,
+        "old_threshold_us": 375.0,
+        "threshold_us": 625.0
+    },
+    {
+        "request_count": 400,
+        "p99_ms": 14.419593811035158,
+        "old_threshold_us": 625.0,
+        "threshold_us": 312.5
+    },
+    {
+        "request_count": 500,
+        "p99_ms": 9.626767635345471,
+        "old_threshold_us": 312.5,
+        "threshold_us": 562.5
+    },
+    {
+        "request_count": 600,
+        "p99_ms": 10.860791206359874,
+        "old_threshold_us": 562.5,
+        "threshold_us": 812.5
+    },
+    {
+        "request_count": 700,
+        "p99_ms": 19.154026508331306,
+        "old_threshold_us": 812.5,
+        "threshold_us": 406.25
+    },
+    {
+        "request_count": 800,
+        "p99_ms": 10.012481212615967,
+        "old_threshold_us": 406.25,
+        "threshold_us": 656.25
+    },
+    {
+        "request_count": 900,
+        "p99_ms": 8.733456134796148,
+        "old_threshold_us": 656.25,
+        "threshold_us": 906.25
+    },
+    {
+        "request_count": 1000,
+        "p99_ms": 10.86426019668581,
+        "old_threshold_us": 906.25,
+        "threshold_us": 1156.25
+    },
+    {
+        "request_count": 1100,
+        "p99_ms": 13.599004745483404,
+        "old_threshold_us": 1156.25,
+        "threshold_us": 578.125
+    },
+    {
+        "request_count": 1200,
+        "p99_ms": 16.25649452209474,
+        "old_threshold_us": 578.125,
+        "threshold_us": 289.062
+    },
+    {
+        "request_count": 1300,
+        "p99_ms": 10.924923419952394,
+        "old_threshold_us": 289.062,
+        "threshold_us": 539.062
+    },
+    {
+        "request_count": 1400,
+        "p99_ms": 9.962131977081302,
+        "old_threshold_us": 539.062,
+        "threshold_us": 789.062
+    },
+    {
+        "request_count": 1500,
+        "p99_ms": 17.45916128158571,
+        "old_threshold_us": 789.062,
+        "threshold_us": 394.531
+    },
+    {
+        "request_count": 1600,
+        "p99_ms": 11.000232696533205,
+        "old_threshold_us": 394.531,
+        "threshold_us": 644.531
+    }
+]

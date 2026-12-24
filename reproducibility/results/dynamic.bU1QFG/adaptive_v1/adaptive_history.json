@@ -1,0 +1,464 @@
+[
+    {
+        "request_count": 100,
+        "p99_ms": 16.618709564209002,
+        "old_threshold_us": 250.0,
+        "threshold_us": 125.0
+    },
+    {
+        "request_count": 125,
+        "p99_ms": 8.33722352981569,
+        "old_threshold_us": 125.0,
+        "threshold_us": 375.0
+    },
+    {
+        "request_count": 150,
+        "p99_ms": 7.838718891143817,
+        "old_threshold_us": 375.0,
+        "threshold_us": 625.0
+    },
+    {
+        "request_count": 175,
+        "p99_ms": 10.312831401824957,
+        "old_threshold_us": 625.0,
+        "threshold_us": 875.0
+    },
+    {
+        "request_count": 200,
+        "p99_ms": 11.581389904022222,
+        "old_threshold_us": 875.0,
+        "threshold_us": 1125.0
+    },
+    {
+        "request_count": 225,
+        "p99_ms": 11.581389904022222,
+        "old_threshold_us": 1125.0,
+        "threshold_us": 1375.0
+    },
+    {
+        "request_count": 250,
+        "p99_ms": 11.581389904022222,
+        "old_threshold_us": 1375.0,
+        "threshold_us": 1625.0
+    },
+    {
+        "request_count": 275,
+        "p99_ms": 15.765647888183606,
+        "old_threshold_us": 1625.0,
+        "threshold_us": 812.5
+    },
+    {
+        "request_count": 300,
+        "p99_ms": 16.98712587356568,
+        "old_threshold_us": 812.5,
+        "threshold_us": 406.25
+    },
+    {
+        "request_count": 325,
+        "p99_ms": 16.98712587356568,
+        "old_threshold_us": 406.25,
+        "threshold_us": 203.125
+    },
+    {
+        "request_count": 350,
+        "p99_ms": 16.98712587356568,
+        "old_threshold_us": 203.125,
+        "threshold_us": 101.562
+    },
+    {
+        "request_count": 375,
+        "p99_ms": 16.55242204666138,
+        "old_threshold_us": 101.562,
+        "threshold_us": 50.781
+    },
+    {
+        "request_count": 400,
+        "p99_ms": 16.551048755645752,
+        "old_threshold_us": 50.781,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 425,
+        "p99_ms": 15.026502609252939,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 450,
+        "p99_ms": 16.849613189697273,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 475,
+        "p99_ms": 16.849613189697273,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 500,
+        "p99_ms": 15.579276084899915,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 525,
+        "p99_ms": 15.579276084899915,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 550,
+        "p99_ms": 19.763355255126953,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 575,
+        "p99_ms": 19.763355255126953,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 600,
+        "p99_ms": 19.763355255126953,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 625,
+        "p99_ms": 19.763355255126953,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 650,
+        "p99_ms": 14.695053100585948,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 675,
+        "p99_ms": 13.440170288085943,
+        "old_threshold_us": 50.0,
+        "threshold_us": 300.0
+    },
+    {
+        "request_count": 700,
+        "p99_ms": 12.727899551391605,
+        "old_threshold_us": 300.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 725,
+        "p99_ms": 10.760080814361586,
+        "old_threshold_us": 550.0,
+        "threshold_us": 800.0
+    },
+    {
+        "request_count": 750,
+        "p99_ms": 19.825224876403823,
+        "old_threshold_us": 800.0,
+        "threshold_us": 400.0
+    },
+    {
+        "request_count": 775,
+        "p99_ms": 22.74972200393678,
+        "old_threshold_us": 400.0,
+        "threshold_us": 200.0
+    },
+    {
+        "request_count": 800,
+        "p99_ms": 22.74972200393678,
+        "old_threshold_us": 200.0,
+        "threshold_us": 100.0
+    },
+    {
+        "request_count": 825,
+        "p99_ms": 26.34406805038453,
+        "old_threshold_us": 100.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 850,
+        "p99_ms": 26.34406805038453,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 875,
+        "p99_ms": 26.34406805038453,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 900,
+        "p99_ms": 26.34406805038453,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 925,
+        "p99_ms": 22.099971771240238,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 950,
+        "p99_ms": 13.250062465667728,
+        "old_threshold_us": 50.0,
+        "threshold_us": 300.0
+    },
+    {
+        "request_count": 975,
+        "p99_ms": 13.421716690063478,
+        "old_threshold_us": 300.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1000,
+        "p99_ms": 13.421716690063478,
+        "old_threshold_us": 550.0,
+        "threshold_us": 800.0
+    },
+    {
+        "request_count": 1025,
+        "p99_ms": 13.421716690063478,
+        "old_threshold_us": 800.0,
+        "threshold_us": 1050.0
+    },
+    {
+        "request_count": 1050,
+        "p99_ms": 13.421716690063478,
+        "old_threshold_us": 1050.0,
+        "threshold_us": 1300.0
+    },
+    {
+        "request_count": 1075,
+        "p99_ms": 9.946246147155763,
+        "old_threshold_us": 1300.0,
+        "threshold_us": 1550.0
+    },
+    {
+        "request_count": 1100,
+        "p99_ms": 9.946246147155763,
+        "old_threshold_us": 1550.0,
+        "threshold_us": 1800.0
+    },
+    {
+        "request_count": 1125,
+        "p99_ms": 9.946246147155763,
+        "old_threshold_us": 1800.0,
+        "threshold_us": 2050.0
+    },
+    {
+        "request_count": 1150,
+        "p99_ms": 10.40867090225221,
+        "old_threshold_us": 2050.0,
+        "threshold_us": 2300.0
+    },
+    {
+        "request_count": 1175,
+        "p99_ms": 9.554698467254655,
+        "old_threshold_us": 2300.0,
+        "threshold_us": 2550.0
+    },
+    {
+        "request_count": 1200,
+        "p99_ms": 10.412211418151868,
+        "old_threshold_us": 2550.0,
+        "threshold_us": 2800.0
+    },
+    {
+        "request_count": 1225,
+        "p99_ms": 12.154853343963627,
+        "old_threshold_us": 2800.0,
+        "threshold_us": 3050.0
+    },
+    {
+        "request_count": 1250,
+        "p99_ms": 12.161068916320808,
+        "old_threshold_us": 3050.0,
+        "threshold_us": 3300.0
+    },
+    {
+        "request_count": 1275,
+        "p99_ms": 33.02512168884277,
+        "old_threshold_us": 3300.0,
+        "threshold_us": 1650.0
+    },
+    {
+        "request_count": 1300,
+        "p99_ms": 33.02512168884277,
+        "old_threshold_us": 1650.0,
+        "threshold_us": 825.0
+    },
+    {
+        "request_count": 1325,
+        "p99_ms": 33.02512168884277,
+        "old_threshold_us": 825.0,
+        "threshold_us": 412.5
+    },
+    {
+        "request_count": 1350,
+        "p99_ms": 33.02512168884277,
+        "old_threshold_us": 412.5,
+        "threshold_us": 206.25
+    },
+    {
+        "request_count": 1375,
+        "p99_ms": 29.659183025360118,
+        "old_threshold_us": 206.25,
+        "threshold_us": 103.125
+    },
+    {
+        "request_count": 1400,
+        "p99_ms": 25.14441967010499,
+        "old_threshold_us": 103.125,
+        "threshold_us": 51.562
+    },
+    {
+        "request_count": 1425,
+        "p99_ms": 25.14441967010499,
+        "old_threshold_us": 51.562,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1450,
+        "p99_ms": 25.14441967010499,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1475,
+        "p99_ms": 25.14441967010499,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1500,
+        "p99_ms": 16.003391742706302,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1525,
+        "p99_ms": 10.915956497192393,
+        "old_threshold_us": 50.0,
+        "threshold_us": 300.0
+    },
+    {
+        "request_count": 1550,
+        "p99_ms": 18.320202827453624,
+        "old_threshold_us": 300.0,
+        "threshold_us": 150.0
+    },
+    {
+        "request_count": 1575,
+        "p99_ms": 18.320202827453624,
+        "old_threshold_us": 150.0,
+        "threshold_us": 75.0
+    },
+    {
+        "request_count": 1600,
+        "p99_ms": 18.320202827453624,
+        "old_threshold_us": 75.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1625,
+        "p99_ms": 18.320202827453624,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1650,
+        "p99_ms": 11.64885282516481,
+        "old_threshold_us": 50.0,
+        "threshold_us": 300.0
+    },
+    {
+        "request_count": 1675,
+        "p99_ms": 11.64885282516481,
+        "old_threshold_us": 300.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1700,
+        "p99_ms": 14.111399650573732,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1725,
+        "p99_ms": 14.133238792419446,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1750,
+        "p99_ms": 14.133238792419446,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1775,
+        "p99_ms": 14.133238792419446,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1800,
+        "p99_ms": 13.976039886474624,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1825,
+        "p99_ms": 13.761036396026613,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1850,
+        "p99_ms": 13.761036396026613,
+        "old_threshold_us": 550.0,
+        "threshold_us": 550.0
+    },
+    {
+        "request_count": 1875,
+        "p99_ms": 17.046391963958744,
+        "old_threshold_us": 550.0,
+        "threshold_us": 275.0
+    },
+    {
+        "request_count": 1900,
+        "p99_ms": 17.046391963958744,
+        "old_threshold_us": 275.0,
+        "threshold_us": 137.5
+    },
+    {
+        "request_count": 1925,
+        "p99_ms": 17.046391963958744,
+        "old_threshold_us": 137.5,
+        "threshold_us": 68.75
+    },
+    {
+        "request_count": 1950,
+        "p99_ms": 17.046391963958744,
+        "old_threshold_us": 68.75,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 1975,
+        "p99_ms": 17.375919818878188,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    },
+    {
+        "request_count": 2000,
+        "p99_ms": 17.375919818878188,
+        "old_threshold_us": 50.0,
+        "threshold_us": 50.0
+    }
+]

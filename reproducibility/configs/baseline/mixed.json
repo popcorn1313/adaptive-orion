@@ -1,0 +1,31 @@
+[
+    {
+        "arch": "resnet50",
+        "kernel_file": "/root/orion/benchmarking/model_kernels/rtx4070/resnet50_32_train_aligned_v3",
+        "num_kernels": 465,
+        "num_iters": 1000,
+        "args": {
+            "model_name": "resnet50",
+            "batchsize": 32,
+            "rps": 0,
+            "uniform": false,
+            "dummy_data": true,
+            "train": true
+        }
+    },
+    {
+        "arch": "resnet50",
+        "kernel_file": "/root/orion/benchmarking/model_kernels/rtx4070/resnet50_4_fwd_aligned_v2",
+        "num_kernels": 174,
+        "num_iters": 1000,
+        "args": {
+            "model_name": "resnet50",
+            "batchsize": 4,
+            "rps": 100,
+            "uniform": false,
+            "dummy_data": true,
+            "train": false,
+            "input_file": "/workspace/configs/baseline/hp_arrivals_100.json"
+        }
+    }
+]

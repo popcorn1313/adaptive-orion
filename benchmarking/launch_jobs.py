@@ -11,9 +11,13 @@ import torch
 home_directory = os.path.expanduser( '~' )
 sys.path.append(f"{home_directory}/DeepLearningExamples/PyTorch/LanguageModeling/Transformer-XL/pytorch")
 sys.path.append(f"{home_directory}/DeepLearningExamples/PyTorch/LanguageModeling/Transformer-XL/pytorch/utils")
-from benchmark_suite.transformer_trainer import transformer_loop
+def transformer_loop(**kwargs):
+    from benchmark_suite.transformer_trainer import transformer_loop as run
+    return run(**kwargs)
 sys.path.append(f"{home_directory}/DeepLearningExamples/PyTorch/LanguageModeling/BERT")
-from bert_trainer import bert_loop
+def bert_loop(**kwargs):
+    from bert_trainer import bert_loop as run
+    return run(**kwargs)
 
 from benchmark_suite.train_imagenet import imagenet_loop
 

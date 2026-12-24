@@ -70,6 +70,7 @@ while i < num_rows:
             or ('conv2d_grouped_direct_kernel' in x)
             or ('convolve_common_engine_float_NHWC' in x)
             or ('cutlass_cudnn::Kernel' in x)
+            or ('cutlass__5x_cudnn::Kernel' in x)
             or ('xmma_cudnn::gemm::kernel' in x)
             or ('sm86_xmma' in x)
             or ('sm80_xmma' in x)
@@ -89,6 +90,7 @@ while i < num_rows:
             conv_info=[]
         elif (
             ('cudnn::winograd' in x)
+            or ('kernel_helper_stage_' in x)
             or ('cudnn::gemm' in x)
             or ('computeOffsetsKernel' in x)
             or ('scalePackedTensor_kernel') in x
@@ -105,7 +107,7 @@ while i < num_rows:
             conv_info.append([row["SM_needed"], row["Duration(ns)"], row["Roofline_prof"]])
         else:
             processed_kernel_names.append([x.split('<')[0],  row['Roofline_prof'], 0, row["SM_needed"], row["Duration(ns)"], row["Block"], row["Grid"]])
-    elif ('sm86_xmma' in x or 'implicit_convolve_sgemm' in x or 'cutlass::Kernel2' in x):
+    elif ('sm86_xmma' in x or 'implicit_convolve_sgemm' in x or 'cutlass::Kernel2' in x or 'dgrad_engine' in x or 'wgrad_alg0_engine' in x):
         conv_info.append([row["SM_needed"], row["Duration(ns)"], row["Roofline_prof"]])
         print(conv_info, x)
         sms = [x[0] for x in conv_info]
@@ -117,7 +119,7 @@ while i < num_rows:
         tokens = x.split('<')
         processed_kernel_names.append([f'Conv-{tokens[0]}', profile, 0, sms_max, dur, 0, 0])
         conv_info=[]
-    elif ('nhwcToNchwKernel' in x or 'nchwToNhwcKernel' in x or 'reduce_wgrad_nchw_helper' in x):
+    elif ('nhwcToNchwKernel' in x or 'nchwToNhwcKernel' in x or 'reduce_wgrad_nchw_helper' in x or 'winograd::generateWinogradTilesKernel' in x or 'scalePackedTensor_kernel' in x):
         conv_info.append([row["SM_needed"], row["Duration(ns)"], row["Roofline_prof"]])
 
     elif args.model_type == 'vision' and (('volta_sgemm_128x64_nn' in x) or ('volta_sgemm_128x64_nt' in x)):

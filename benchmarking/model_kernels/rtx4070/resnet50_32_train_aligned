@@ -1,0 +1,482 @@
+Name,Profile,Memory_footprint,SM_usage,Duration,Block,Grid
+Conv-_5x_cudnn_ampere_scudnn_128x64_relu_xregs_large_nn_v1,1,0,1046,688640.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2020.0,128,1
+BatchNorm,0,0,22,670530.0,512,64
+void at::vectorized_elementwise_kernel,0,0,4182,400610.0,128,50176
+void at::(anonymous namespace)::max_pool_forward_nchw,0,0,4182,364510.0,256,25088
+Conv-void cutlass::Kernel2,0,0,256,84700.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,22,116350.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67390.0,128,12544
+Conv-sm86_xmma_fprop_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,1046,498760.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,22,115520.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67360.0,128,12544
+Conv-void cutlass::Kernel2,0,0,1024,289600.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,681950.0,512,256
+Conv-void cutlass::Kernel2,0,0,1024,291550.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,681020.0,512,256
+void at::vectorized_elementwise_kernel,0,0,4182,630400.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,399170.0,128,50176
+Conv-void cutlass::Kernel2,0,0,256,279810.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,22,116260.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67390.0,128,12544
+Conv-sm86_xmma_fprop_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,1046,498760.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,22,115780.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67230.0,128,12544
+Conv-void cutlass::Kernel2,0,0,1024,291010.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,682080.0,512,256
+void at::vectorized_elementwise_kernel,0,0,4182,629380.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,401220.0,128,50176
+Conv-void cutlass::Kernel2,0,0,256,280260.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,22,115680.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67010.0,128,12544
+Conv-sm86_xmma_fprop_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x64x32_stage4_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,1046,499200.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2240.0,128,1
+BatchNorm,0,0,22,114850.0,512,64
+void at::vectorized_elementwise_kernel,0,0,1046,67300.0,128,12544
+Conv-void cutlass::Kernel2,0,0,1024,290880.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,684000.0,512,256
+void at::vectorized_elementwise_kernel,0,0,4182,630020.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,399870.0,128,50176
+Conv-void cutlass::Kernel2,0,0,512,389090.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,43,312930.0,512,128
+void at::vectorized_elementwise_kernel,0,0,2091,172320.0,128,25088
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,2091,582940.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,43,49660.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29820.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,512,266370.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,171,218400.0,512,512
+Conv-_5x_cudnn_ampere_scudnn_128x128_relu_small_nn_v1,0,0,392,782690.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,171,220610.0,512,512
+void at::vectorized_elementwise_kernel,0,0,2091,295550.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,170910.0,128,25088
+Conv-void cutlass::Kernel2,-1,0,128,229090.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,43,49220.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29600.0,128,6272
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,534,433830.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,43,49180.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29660.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,512,266240.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,171,222370.0,512,512
+void at::vectorized_elementwise_kernel,0,0,2091,295840.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,171740.0,128,25088
+Conv-void cutlass::Kernel2,-1,0,128,228960.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,43,49540.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29760.0,128,6272
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,534,433790.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,43,49540.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29760.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,512,267100.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,171,222940.0,512,512
+void at::vectorized_elementwise_kernel,0,0,2091,295780.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,172900.0,128,25088
+Conv-void cutlass::Kernel2,-1,0,128,229180.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,43,49660.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29440.0,128,6272
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,534,433470.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,43,50020.0,512,128
+void at::vectorized_elementwise_kernel,0,0,523,29860.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,512,267360.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,171,217150.0,512,512
+void at::vectorized_elementwise_kernel,0,0,2091,292700.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,170340.0,128,25088
+Conv-void cutlass::Kernel2,-1,0,256,448900.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2020.0,128,1
+BatchNorm,0,0,86,97250.0,512,256
+void at::vectorized_elementwise_kernel,0,0,1046,66660.0,128,12544
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,1067,564190.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,26660.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15780.0,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,249180.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2020.0,128,1
+BatchNorm,0,0,342,88190.0,512,1024
+Conv-_5x_cudnn_ampere_scudnn_128x128_relu_small_nn_v1,0,0,196,825820.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,342,91620.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,129890.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,67490.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,64,222620.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,26780.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15900.0,128,3136
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,342,510750.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,26910.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,16059.999999999998,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,249120.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,342,90690.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,130020.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,65860.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,64,221980.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,86,26400.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,16000.0,128,3136
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,342,510460.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,26590.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,16059.999999999998,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,248770.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,342,91070.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,131810.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,66720.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,64,222180.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,26660.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15900.0,128,3136
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,342,510330.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,27300.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15970.0,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,248580.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,342,89860.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,131200.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,67070.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,64,222300.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,27580.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,16000.0,128,3136
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,342,510300.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,86,26400.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15840.0,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,249500.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,342,90980.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,130780.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,67040.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,64,222300.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,26720.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,15900.0,128,3136
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x32_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,342,510300.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,86,26820.0,512,256
+void at::vectorized_elementwise_kernel,0,0,262,16000.0,128,3136
+Conv-void cutlass::Kernel2,-1,0,256,249150.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2020.0,128,1
+BatchNorm,0,0,342,89470.0,512,1024
+void at::vectorized_elementwise_kernel,0,0,1046,129340.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,66750.0,128,12544
+Conv-void cutlass::Kernel2,-1,0,128,439170.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2140.0,128,1
+BatchNorm,0,0,171,43330.0,512,512
+void at::vectorized_elementwise_kernel,0,0,523,29570.0,128,6272
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1366,540230.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,171,19040.0,512,512
+void at::vectorized_elementwise_kernel,0,0,131,9020.0,128,1568
+Conv-void cutlass::Kernel2,0,0,205,295680.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,683,60130.0,512,2048
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nchw_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_alignc4_execute_kernel__5x_cudnn,0,0,10923,653310.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2110.0,128,1
+BatchNorm,0,0,683,60610.0,512,2048
+void at::vectorized_elementwise_kernel,0,0,523,57280.0,128,6272
+void at::vectorized_elementwise_kernel,0,0,523,29890.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,52,269020.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,171,19390.0,512,512
+void at::vectorized_elementwise_kernel,0,0,131,9120.0,128,1568
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1366,519710.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2300.0,128,1
+BatchNorm,0,0,171,18850.0,512,512
+void at::vectorized_elementwise_kernel,0,0,131,9150.0,128,1568
+Conv-void cutlass::Kernel2,0,0,205,296200.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,683,59170.0,512,2048
+void at::vectorized_elementwise_kernel,0,0,523,57340.0,128,6272
+void at::vectorized_elementwise_kernel,0,0,523,29630.0,128,6272
+Conv-void cutlass::Kernel2,-1,0,52,269020.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2080.0,128,1
+BatchNorm,0,0,171,19200.0,512,512
+void at::vectorized_elementwise_kernel,0,0,131,9120.0,128,1568
+Conv-sm86_xmma_fprop_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1366,520280.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,171,19520.0,512,512
+void at::vectorized_elementwise_kernel,0,0,131,9060.0,128,1568
+Conv-void cutlass::Kernel2,0,0,205,295810.0,0,0
+void at::vectorized_elementwise_kernel,-1,0,1,2050.0,128,1
+BatchNorm,0,0,683,59870.0,512,2048
+void at::vectorized_elementwise_kernel,0,0,523,57340.0,128,6272
+void at::vectorized_elementwise_kernel,0,0,523,29540.0,128,6272
+void at::reduce_kernel,0,0,1366,48190.0,512,4096
+ampere_sgemm_64x32_sliced1x4_tn,0,0,40,25440.0,256,80
+void (anonymous namespace)::softmax_warp_forward,0,0,2,3620.0,128,8
+void at::(anonymous namespace)::nll_loss_forward_reduce_cuda_kernel_2d,0,0,1,2620.0,32,1
+void at::vectorized_elementwise_kernel,-1,0,1,1760.0,128,1
+void at::vectorized_elementwise_kernel,-1,0,6,1860.0,128,63
+void at::(anonymous namespace)::nll_loss_backward_reduce_cuda_kernel_2d,0,0,1,2530.0,32,1
+void (anonymous namespace)::softmax_warp_backward,0,0,2,4380.0,128,8
+ampere_sgemm_128x32_nn,0,0,20,22720.0,256,80
+ampere_sgemm_128x32_nt,1,0,128,22300.0,256,512
+void at::reduce_kernel,0,0,1,7650.0,128,2
+void at::elementwise_kernel,0,0,1046,19490.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,523,60060.0,128,6272
+BatchNorm,0,0,1024,84640.0,512,2048
+Conv-void cutlass::Kernel2,-1,0,52,277470.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,683,228460.0,0,0
+void at::vectorized_elementwise_kernel,0,0,131,15940.0,128,1568
+BatchNorm,0,0,256,26400.0,512,512
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1366,527680.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,171,486230.0,0,0
+void at::vectorized_elementwise_kernel,0,0,131,16000.0,128,1568
+BatchNorm,0,0,256,24640.0,512,512
+Conv-void cutlass::Kernel2,0,0,1366,321890.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,683,228220.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,57220.0,128,6272
+void at::vectorized_elementwise_kernel,0,0,523,60670.0,128,6272
+BatchNorm,0,0,1024,91550.0,512,2048
+Conv-void cutlass::Kernel2,-1,0,52,277090.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,683,228350.0,0,0
+void at::vectorized_elementwise_kernel,0,0,131,16059.999999999998,128,1568
+BatchNorm,0,0,256,25980.0,512,512
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1366,527930.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,171,486440.0,0,0
+void at::vectorized_elementwise_kernel,0,0,131,15940.0,128,1568
+BatchNorm,0,0,256,26110.0,512,512
+Conv-void cutlass::Kernel2,0,0,1366,321860.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,683,228540.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,57180.0,128,6272
+void at::vectorized_elementwise_kernel,0,0,523,60610.0,128,6272
+BatchNorm,0,0,1024,92900.0,512,2048
+Conv-void cutlass__5x_cudnn::Kernel,0,0,10923,647770.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1195,534180.0,0,0
+BatchNorm,0,0,1024,88740.0,512,2048
+Conv-void cutlass::Kernel2,-1,0,52,276900.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,683,228510.0,0,0
+void at::vectorized_elementwise_kernel,0,0,131,16059.999999999998,128,1568
+BatchNorm,0,0,256,26980.0,512,512
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1366,430720.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,598,487770.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60670.0,128,6272
+BatchNorm,0,0,171,73280.0,512,512
+Conv-void cutlass::Kernel2,0,0,1366,496220.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1195,571230.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,129060.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,137890.0,128,12544
+BatchNorm,0,0,342,153340.0,512,1024
+Conv-void cutlass::Kernel2,-1,0,64,224290.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,218850.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29570.0,128,3136
+BatchNorm,0,0,86,41150.0,512,256
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,342,580710.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,299,513510.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29890.0,128,3136
+BatchNorm,0,0,86,41120.0,512,256
+Conv-void cutlass::Kernel2,0,0,342,262020.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,218910.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,130270.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,136830.0,128,12544
+BatchNorm,0,0,342,154020.0,512,1024
+Conv-void cutlass::Kernel2,0,0,171,299610.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219140.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29630.0,128,3136
+BatchNorm,0,0,86,41920.0,512,256
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,342,580920.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,299,513700.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29660.0,128,3136
+BatchNorm,0,0,86,41150.0,512,256
+Conv-void cutlass::Kernel2,0,0,342,261920.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219620.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,131360.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,137660.0,128,12544
+BatchNorm,0,0,342,153540.0,512,1024
+Conv-void cutlass::Kernel2,0,0,171,299390.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,218820.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29470.0,128,3136
+BatchNorm,0,0,86,41660.0,512,256
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,342,580930.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,299,513060.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29540.0,128,3136
+BatchNorm,0,0,86,40740.0,512,256
+Conv-void cutlass::Kernel2,0,0,342,261660.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219010.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,131010.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,136480.0,128,12544
+BatchNorm,0,0,342,156220.0,512,1024
+Conv-void cutlass::Kernel2,0,0,171,299680.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,220540.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29600.0,128,3136
+BatchNorm,0,0,86,40740.0,512,256
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,342,579910.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,299,513440.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29570.0,128,3136
+BatchNorm,0,0,86,40670.0,512,256
+Conv-void cutlass::Kernel2,0,0,342,261960.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219580.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,129950.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,136800.0,128,12544
+BatchNorm,0,0,342,152700.0,512,1024
+Conv-void cutlass::Kernel2,0,0,171,299550.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219330.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29540.0,128,3136
+BatchNorm,0,0,86,41280.0,512,256
+Conv-sm80_xmma_dgrad_implicit_gemm_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,342,580800.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,299,513930.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29470.0,128,3136
+BatchNorm,0,0,86,41890.0,512,256
+Conv-void cutlass::Kernel2,0,0,342,262150.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,219940.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,129950.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,1046,138080.0,128,12544
+BatchNorm,0,0,342,155940.0,512,1024
+void xmma__5x_cudnn::kernel_helper_stage_0,-1,0,1,2210.0,128,1
+void xmma__5x_cudnn::kernel_helper_stage_1,-1,0,1,3710.0,256,2
+void xmma__5x_cudnn::kernel_helper_stage_2,-1,0,1,2340.0,1,1
+void xmma__5x_cudnn::kernel_helper_stage_3,-1,0,1,3650.0,256,2
+Conv-sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn,0,0,2731,605890.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,2134,780930.0,0,0
+BatchNorm,0,0,342,155260.0,512,1024
+Conv-void cutlass::Kernel2,-1,0,64,224260.0,0,0
+Conv-void cutlass::Kernel2,-1,0,256,220130.0,0,0
+void at::vectorized_elementwise_kernel,0,0,262,29410.0,128,3136
+BatchNorm,0,0,86,41090.0,512,256
+void xmma__5x_cudnn::kernel_helper_stage_0,-1,0,1,2210.0,128,1
+void xmma__5x_cudnn::kernel_helper_stage_1,-1,0,2,3420.0,256,10
+void xmma__5x_cudnn::kernel_helper_stage_2,-1,0,1,2850.0,1,1
+void xmma__5x_cudnn::kernel_helper_stage_3,-1,0,2,3620.0,256,10
+Conv-sm80_xmma_dgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize128x128x16_stage4_warpsize2x2x1_g1_tensor16x8x8_strided_execute_kernel__5x_cudnn,0,0,342,516100.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1067,622790.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,137980.0,128,12544
+BatchNorm,0,0,86,186820.0,512,256
+Conv-void cutlass::Kernel2,0,0,512,479070.0,0,0
+Conv-void cutlass::Kernel2,-1,0,128,347200.0,0,0
+void at::vectorized_elementwise_kernel,0,0,2091,292100.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,300540.0,128,25088
+BatchNorm,0,0,171,400030.0,512,512
+Conv-void cutlass::Kernel2,0,0,128,269020.0,0,0
+Conv-void cutlass::Kernel2,0,0,103,176800.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60480.0,128,6272
+BatchNorm,0,0,43,81860.0,512,128
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,428380.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,521890.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,24,11200.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,59870.0,128,6272
+BatchNorm,0,0,43,82460.0,512,128
+Conv-void cutlass::Kernel2,0,0,512,272830.0,0,0
+Conv-void cutlass::Kernel2,0,0,64,181020.0,0,0
+void at::vectorized_elementwise_kernel,0,0,2091,295040.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,299460.0,128,25088
+BatchNorm,0,0,171,396540.0,512,512
+Conv-void cutlass::Kernel2,0,0,128,250880.0,0,0
+Conv-void cutlass::Kernel2,0,0,103,175870.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,61150.0,128,6272
+BatchNorm,0,0,43,82780.0,512,128
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,428070.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,524290.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,24,11100.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60290.0,128,6272
+BatchNorm,0,0,43,82590.0,512,128
+Conv-void cutlass::Kernel2,0,0,512,273150.0,0,0
+Conv-void cutlass::Kernel2,0,0,64,180670.0,0,0
+void at::vectorized_elementwise_kernel,0,0,2091,293630.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,299330.0,128,25088
+BatchNorm,0,0,171,394980.0,512,512
+Conv-void cutlass::Kernel2,0,0,128,251040.0,0,0
+Conv-void cutlass::Kernel2,0,0,103,174820.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60580.0,128,6272
+BatchNorm,0,0,43,83360.0,512,128
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,428540.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,534,524450.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,24,11140.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60100.0,128,6272
+BatchNorm,0,0,43,82240.0,512,128
+Conv-void cutlass::Kernel2,0,0,512,272770.0,0,0
+Conv-void cutlass::Kernel2,0,0,64,181570.0,0,0
+void at::vectorized_elementwise_kernel,0,0,2091,294690.0,128,25088
+void at::vectorized_elementwise_kernel,0,0,2091,298720.0,128,25088
+BatchNorm,0,0,171,400350.0,512,512
+void engines_precompiled::scalePackedTensor_kernel,0,0,10923,184060.0,256,65535
+void detail::dgrad_engine,1,0,256,762980.0,256,512
+void wgrad_alg0_engine,1,0,256,721060.0,256,512
+BatchNorm,0,0,171,393660.0,512,512
+Conv-void cutlass::Kernel2,0,0,128,251160.0,0,0
+Conv-void cutlass::Kernel2,0,0,103,174660.0,0,0
+void at::vectorized_elementwise_kernel,0,0,523,60540.0,128,6272
+BatchNorm,0,0,43,81980.0,512,128
+Conv-void cutlass__5x_cudnn::Kernel,0,0,784,535680.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,2091,814660.0,0,0
+Conv-void cutlass__5x_cudnn::Kernel,0,0,24,11040.0,0,0
+void at::vectorized_elementwise_kernel,0,0,2091,300380.0,128,25088
+BatchNorm,0,0,43,529340.0,512,128
+Conv-void cutlass::Kernel2,0,0,1024,443010.0,0,0
+Conv-void cutlass::Kernel2,0,0,52,382980.0,0,0
+void at::vectorized_elementwise_kernel,0,0,4182,626500.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,633820.0,128,50176
+BatchNorm,0,0,86,1100000.0,512,256
+Conv-void cutlass::Kernel2,0,0,256,287260.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,315230.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,136990.0,128,12544
+BatchNorm,0,0,22,261920.00000000003,512,64
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1046,475900.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1046,705990.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_split_k_kernel__5x_cudnn,0,0,3,21700.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,136320.0,128,12544
+BatchNorm,0,0,22,262750.0,512,64
+Conv-void cutlass::Kernel2,0,0,1024,294820.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,317410.0,0,0
+void at::vectorized_elementwise_kernel,0,0,4182,626780.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,635710.0,128,50176
+BatchNorm,0,0,86,1100000.0,512,256
+Conv-void cutlass::Kernel2,0,0,256,286170.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,314110.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,137380.0,128,12544
+BatchNorm,0,0,22,262340.0,512,64
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1046,476760.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1046,704090.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_split_k_kernel__5x_cudnn,0,0,3,21950.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,136670.0,128,12544
+BatchNorm,0,0,22,261730.00000000003,512,64
+Conv-void cutlass::Kernel2,0,0,1024,295520.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,314720.0,0,0
+void at::vectorized_elementwise_kernel,0,0,4182,624580.0,128,50176
+void at::vectorized_elementwise_kernel,0,0,4182,636160.0,128,50176
+BatchNorm,0,0,86,1100000.0,512,256
+Conv-void cutlass::Kernel2,0,0,256,284550.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,315420.0,0,0
+BatchNorm,0,0,86,1100000.0,512,256
+Conv-void cutlass::Kernel2,0,0,256,285280.0,0,0
+Conv-void cutlass::Kernel2,0,0,26,315460.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,137380.0,128,12544
+BatchNorm,0,0,22,264000.0,512,64
+Conv-void cutlass__5x_cudnn::Kernel,0,0,1046,475420.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_kernel__5x_cudnn,0,0,1046,705600.0,0,0
+Conv-sm86_xmma_wgrad_implicit_gemm_indexed_tf32f32_tf32f32_f32_nhwckrsc_nhwc_tilesize64x64x64_stage3_warpsize2x2x1_g1_tensor16x8x8_execute_split_k_kernel__5x_cudnn,0,0,3,22270.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,136540.0,128,12544
+BatchNorm,0,0,22,261860.0,512,64
+Conv-void cutlass::Kernel2,0,0,256,88420.0,0,0
+Conv-void cutlass::Kernel2,0,0,7,122590.0,0,0
+void at::vectorized_elementwise_kernel,0,0,1046,130980.0,128,12544
+void at::vectorized_elementwise_kernel,0,0,4182,183840.0,128,50176
+void at::(anonymous namespace)::max_pool_backward_nchw,0,0,16726,916960.0,256,100352
+void at::vectorized_elementwise_kernel,0,0,4182,641340.0,128,50176
+BatchNorm,0,0,22,1110000.0,512,64
+void wgrad_alg0_engine,1,0,667,1240000.0,64,8000
+void at::(anonymous namespace)::multi_tensor_apply_kernel,0,0,24,24610.0,512,71
+void at::(anonymous namespace)::multi_tensor_apply_kernel,0,0,52,158780.0,512,155
+void at::(anonymous namespace)::multi_tensor_apply_kernel,0,0,94,416770.0,512,282

@@ -19,8 +19,48 @@ for index, row in df.iterrows():
     if metric_name == 'DRAM Frequency':
         kernels.append({'Name': kernel})
         unique_kernel_names.add(kernel)
+
     elif metric_name in metrics_to_get:
-        kernels[-1][metric_name] = row['Metric Value']
+        value = float(str(row['Metric Value']).replace(',', ''))
+        unit = str(row['Metric Unit']).strip()
+
+        if metric_name == 'Duration':
+            duration_scale = {
+                'ns': 1,
+                'us': 1000,
+                'ms': 1000000,
+                's': 1000000000
+            }
+
+            if unit not in duration_scale:
+                raise ValueError(f"Unknown duration unit: {unit}")
+
+            value *= duration_scale[unit]
+
+        elif metric_name == 'Static Shared Memory Per Block':
+            memory_scale = {
+                'byte': 1,
+                'byte/block': 1,
+                'Kbyte': 1000,
+                'Kbyte/block': 1000,
+                'Mbyte': 1000000,
+                'Mbyte/block': 1000000
+            }
+
+            if unit not in memory_scale:
+                raise ValueError(f"Unknown shared memory unit: {unit}")
+
+            value *= memory_scale[unit]
+
+        elif metric_name in [
+            'Block Size',
+            'Grid Size',
+            'Registers Per Thread'
+        ]:
+            value = int(value)
+
+        kernels[-1][metric_name] = value
+
 
 for x in unique_kernel_names:
     print(x)

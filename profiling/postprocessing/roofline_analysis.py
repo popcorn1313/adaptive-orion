@@ -1,128 +1,166 @@
 import pandas as pd
 import argparse
+import math
 
 parser = argparse.ArgumentParser()
-parser.add_argument('--results_dir', type=str, required=True,
-                        help='path to directory containing the profiling files')
-parser.add_argument('--ai_threshold', type=float, default=9.2,
-                        help='arithmetic intensity that seperates compute from memory bound kernels')
+
+parser.add_argument(
+    '--results_dir',
+    type=str,
+    required=True
+)
+
+parser.add_argument(
+    '--ai_threshold',
+    type=float,
+    default=9.2
+)
+
 args = parser.parse_args()
 
-df_raw = pd.read_csv(f'{args.results_dir}/raw_ncu.csv')
+# Load NCU raw CSV.
+df_raw = pd.read_csv(
+    f'{args.results_dir}/raw_ncu.csv',
+    low_memory=False
+)
 
-startp = 0
-df_raw = df_raw.iloc[startp:]
+# The first row contains metric units.
+units = df_raw.iloc[0]
 
-l = list(df_raw.iloc[0])
-print(l)
-df_basic = pd.read_csv(f'{args.results_dir}/output_ncu_sms.csv', index_col=0)
-dram_throughput = df_basic['DRAM_Throughput(%)']
-comp_throughput = df_basic['Compute(SM)(%)']
+# Each remaining row represents one kernel.
+df_raw = df_raw.iloc[1:].reset_index(drop=True)
 
-fadd = 'smsp__sass_thread_inst_executed_op_fadd_pred_on.sum.per_cycle_elapsed [inst/cycle]'
-fmul = 'smsp__sass_thread_inst_executed_op_fmul_pred_on.sum.per_cycle_elapsed [inst/cycle]'
-ffma = 'smsp__sass_thread_inst_executed_op_ffma_pred_on.sum.per_cycle_elapsed [inst/cycle]'
-cycles_sec = 'smsp__cycles_elapsed.avg.per_second [Ghz]'
-bytes_sec = 'dram__bytes.sum.per_second [Tbyte/s]'
+# Load processed kernel profiles.
+df_basic = pd.read_csv(
+    f'{args.results_dir}/output_ncu_sms.csv'
+)
+
+if len(df_raw) != len(df_basic):
+    raise ValueError(
+        f"Kernel count mismatch: "
+        f"raw={len(df_raw)}, "
+        f"processed={len(df_basic)}"
+    )
+
+fadd = (
+    'smsp__sass_thread_inst_executed_'
+    'op_fadd_pred_on.sum.per_cycle_elapsed'
+)
+
+fmul = (
+    'smsp__sass_thread_inst_executed_'
+    'op_fmul_pred_on.sum.per_cycle_elapsed'
+)
+
+ffma = (
+    'smsp__sass_thread_inst_executed_'
+    'op_ffma_pred_on.sum.per_cycle_elapsed'
+)
+
+cycles_sec = 'smsp__cycles_elapsed.avg.per_second'
+bytes_sec = 'dram__bytes.sum.per_second'
+
+tensor_metric = (
+    'sm__pipe_tensor_cycles_active.'
+    'avg.pct_of_peak_sustained_elapsed'
+)
+
+frequency_scale = {
+    'Hz': 1,
+    'Khz': 1e3,
+    'Mhz': 1e6,
+    'Ghz': 1e9
+}
+
+bandwidth_scale = {
+    'byte/s': 1,
+    'Kbyte/s': 1e3,
+    'Mbyte/s': 1e6,
+    'Gbyte/s': 1e9,
+    'Tbyte/s': 1e12
+}
+
+freq_factor = frequency_scale[
+    str(units[cycles_sec]).strip()
+]
+
+bandwidth_factor = bandwidth_scale[
+    str(units[bytes_sec]).strip()
+]
 
 ai_list = []
-roofline_prof = [] # 1: comp, 0: mem, -1: invalid
+roofline_prof = []
 
-comp_bound = 0
-mem_bound = 0
-rest = 0
+tensor_count = 0
 
-df_add = list(df_raw[df_raw.iloc[:, 0] == fadd].iloc[0, 1:])
-df_mul = list(df_raw[df_raw.iloc[:, 0] == fmul].iloc[0, 1:])
-df_fma = list(df_raw[df_raw.iloc[:, 0] == ffma].iloc[0, 1:])
-df_cycles = list(df_raw[df_raw.iloc[:, 0] == cycles_sec].iloc[0, 1:])
-df_bytes = list(df_raw[df_raw.iloc[:, 0] == bytes_sec].iloc[0, 1:])
+for i in range(len(df_raw)):
 
-print(df_cycles, df_bytes)
-num_kernels = len(df_add)
+    row = df_raw.iloc[i]
 
-for i in range(num_kernels):
-    add = df_add[i]
-    mul = df_mul[i]
-    fma = df_fma[i]
+    add = float(row[fadd])
+    mul = float(row[fmul])
+    fma = float(row[ffma])
 
-    if df_bytes[i] == "0.00":
-        df_bytes[i] = 0.00001 # to avoid division by zero
+    cycles = float(row[cycles_sec]) * freq_factor
+    bandwidth = float(row[bytes_sec]) * bandwidth_factor
 
-    cycles = float(df_cycles[i])
-    bytes = float(df_bytes[i])*1000
+    comp = float(df_basic.loc[i, 'Compute(SM)(%)'])
+    dram = float(df_basic.loc[i, 'DRAM_Throughput(%)'])
 
-    if not isinstance(fma, float):
-        fma = float(fma.replace("'", ''))
-    add = float(add.replace("'", ''))
-    mul = float(mul.replace("'", ''))
+    tensor = float(row[tensor_metric])
 
-    print(i, add, mul, fma, cycles, bytes)
-    # if add or mul or fma:
-    #     print(f"HERE!")
+    flops_cycle = add + mul + 2 * fma
+    flops_sec = flops_cycle * cycles
 
-    if add or mul or fma:
-        flops_cycle = add+mul+fma*2
-        flops_sec = flops_cycle * cycles
-        ai = flops_sec/bytes
-        ai_list.append(ai)
-        if ai > args.ai_threshold:
-            roofline_prof.append(1)
-            comp_bound += 1
-        else:
-            roofline_prof.append(0)
-            mem_bound += 1
+    if bandwidth > 0:
+        ai = flops_sec / bandwidth
     else:
-        ai_list.append(0.0)
-        if comp_throughput[i] >= 60.0:
-            roofline_prof.append(1)
-        elif dram_throughput[i] >= 60.0:
-            roofline_prof.append(0)
+        ai = float('nan')
+
+    ai_list.append(ai)
+
+    # Tensor Core FLOPs are not included in scalar FP32 AI.
+    # Use throughput-based classification instead.
+    if tensor > 0:
+
+        tensor_count += 1
+
+        if comp >= 60.0:
+            profile = 1
+        elif dram >= 60.0:
+            profile = 0
         else:
-            roofline_prof.append(-1)
-        rest += 1
+            profile = -1
 
-# older NCU version
-# for index, row in df_raw.iterrows():
-#     add = str(row[fadd])
-#     mul = str(row[fmul])
-#     fma = row[ffma]
-#     cycles = row[cycles_sec]
-#     bytes = row[bytes_sec]
-#     #print(add, mul, fma, cycles, bytes)
+    elif flops_cycle > 0 and math.isfinite(ai):
 
-#     if not isinstance(fma, float):
-#         fma = float(fma.replace("'", ''))
-#     add = float(add.replace("'", ''))
-#     mul = float(mul.replace("'", ''))
+        if ai > args.ai_threshold:
+            profile = 1
+        else:
+            profile = 0
 
+    else:
 
-#     if add or mul or fma:
-#         flops_cycle = add+mul+fma*2
-#         flops_sec = flops_cycle * cycles
-#         ai = flops_sec/bytes
-#         ai_list.append(ai)
-#         print(index, ai)
-#         if ai > args.ai_threshold:
-#             roofline_prof.append(1)
-#             comp_bound += 1
-#         else:
-#             roofline_prof.append(0)
-#             mem_bound += 1
-#     else:
-#         ai_list.append(0.0)
-#         if comp_throughput[index-startp] >= 60.0:
-#             roofline_prof.append(1)
-#         elif dram_throughput[index-startp] >= 60.0:
-#             roofline_prof.append(0)
-#         else:
-#             roofline_prof.append(-1)
-#         rest += 1
+        if comp >= 60.0:
+            profile = 1
+        elif dram >= 60.0:
+            profile = 0
+        else:
+            profile = -1
 
+    roofline_prof.append(profile)
 
-print(df_basic)
 df_basic['AI(flops/bytes)'] = ai_list
 df_basic['Roofline_prof'] = roofline_prof
-df_basic.to_csv(f'{args.results_dir}/output_ncu_sms_roofline.csv')
 
-print(f"comp bound: {comp_bound}, mem bound: {mem_bound}, rest: {rest}, total: {comp_bound+mem_bound+rest}")
+df_basic.to_csv(
+    f'{args.results_dir}/output_ncu_sms_roofline.csv',
+    index=False
+)
+
+print("AI threshold:", args.ai_threshold)
+print("Total kernels:", len(df_basic))
+print("Tensor Core kernels:", tensor_count)
+print("Compute-bound:", roofline_prof.count(1))
+print("Memory-bound:", roofline_prof.count(0))
+print("Unclear:", roofline_prof.count(-1))

@@ -53,7 +53,7 @@ def set_stream(backend_lib, idx):
     backend_lib.get_stream_ptr.restype = c_void_p
     stream_id = backend_lib.get_stream_ptr(idx)
     print("Setting stream to ", stream_id)
-    new_stream = torch.cuda.get_stream_from_external(
+    new_stream = torch.cuda.ExternalStream(
         stream_id
     )
     torch.cuda.set_stream(new_stream)
@@ -123,6 +123,16 @@ def imagenet_loop(
     next_startup = time.time()
     open_loop = True
 
+    controller = None
+
+    if (
+        not train
+        and os.getenv("ORION_ADAPTIVE", "0") == "1"
+        and tid == int(os.getenv("ORION_HP_CLIENT", "1"))
+    ):
+        from benchmark_suite.adaptive_budget import AdaptiveBudget
+        controller = AdaptiveBudget()
+
     if True:
         timings=[]
         for i in range(1):
@@ -160,28 +170,42 @@ def imagenet_loop(
                         #### OPEN LOOP ####
                         if open_loop:
                             if (cur_time >= next_startup):
-                                #print(f"Client {tid}, submit!, batch_idx is {batch_idx}")
+
                                 gpu_data = batch[0].to(local_rank)
+
+
                                 output = model(gpu_data)
+
+
                                 block(backend_lib, batch_idx)
+
+
                                 req_time = time.time()-next_startup
                                 timings.append(req_time)
-                                #print(f"Client {tid} finished! Wait! It took {req_time}")
+
+                                if controller is not None and batch_idx >= 10:
+                                    controller.observe(req_time * 1000, next_startup)
+
                                 if batch_idx>=10:
                                     next_startup += sleep_times[batch_idx]
                                 else:
                                     next_startup = time.time()
+
                                 batch_idx,batch = next(train_iter)
+
                                 if (batch_idx == 1 or (batch_idx == 10)):
                                     barriers[0].wait()
                                     # hp starts after
                                     if (batch_idx==10):
                                         next_startup = time.time()
                                         start = time.time()
+
                                 dur = next_startup-time.time()
+
                                 if (dur>0):
                                     while time.time() < next_startup:
                                         time.sleep(0.001)
+
                                 if check_stop(backend_lib):
                                     print("---- STOP!")
                                     break
@@ -201,6 +225,15 @@ def imagenet_loop(
         total_time = time.time() - start
 
         timings = timings[10:]
+
+        if not train:
+            with open(f'client_{tid}_latencies.json', 'w') as f:
+                json.dump([t * 1000 for t in timings], f)
+
+        if controller is not None:
+            with open('adaptive_history.json', 'w') as f:
+                json.dump(controller.history, f, indent=4)
+
         timings = sorted(timings)
 
         if not train and len(timings)>0:

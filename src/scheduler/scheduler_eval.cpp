@@ -1,3 +1,14 @@
+
+#include <atomic>
+
+static std::atomic<int> adaptive_be_duration_ns{0};
+
+extern "C" void orion_set_be_duration_ns(int value) {
+    adaptive_be_duration_ns.store(
+        value, std::memory_order_relaxed
+    );
+}
+
 #include "scheduler.h"
 #define MIN_DURATION 100000 // might need to change this - emperical
 
@@ -17,7 +28,7 @@ std::chrono::time_point<std::chrono::high_resolution_clock>* total_client_starts
 bool** client_starts_set;
 vector<vector<float>> client_durations;
 
-int max_sms = 132; // h100
+int max_sms = 46; // RTX 4070
 queue<struct func_record>** client_buffers;
 pthread_mutex_t** client_mutexes;
 queue<struct func_record>** buffers;
@@ -306,7 +317,9 @@ void* Scheduler::busy_wait_profile(int num_clients, int iter, bool warmup, int w
 			if (frecords[hp_client] != NULL) { // high priority
 
 				op_info op_info_1 = op_info_vector[hp_client][seen[hp_client]];
-				schedule_kernel(*(frecords[hp_client]), sched_streams[hp_client], hp_client, events[hp_client][event_ids[hp_client]], seen, event_ids, hp_client);
+
+schedule_kernel(*(frecords[hp_client]), sched_streams[hp_client], hp_client, events[hp_client][event_ids[hp_client]], seen, event_ids, hp_client);
+
 				streams[hp_client] = 1;
 				profiles[hp_client] = op_info_1.profile;
 				cur_sms[hp_client] = op_info_1.sm_used;
@@ -358,7 +371,14 @@ void* Scheduler::busy_wait_profile(int num_clients, int iter, bool warmup, int w
 						size += op_info_0.sm_used;
 						if ((frecords[j]->type != MALLOC_RECORD) && (frecords[j]->type != MEMCPY_RECORD) && (frecords[j]->type != MEMSET_RECORD) && (frecords[j]->type != FREE_RECORD))
 							sum += op_info_0.duration;
-						if (sum > depth && num_client_cur_iters[hp_client] < num_client_max_iters[hp_client]) {
+						int active_depth = adaptive_be_duration_ns.load(
+    std::memory_order_relaxed
+);
+
+if (active_depth <= 0)
+    active_depth = depth;
+
+if (sum > active_depth && num_client_cur_iters[hp_client] < num_client_max_iters[hp_client]) {
 							large_found = true;
 						}
 						schedule_kernel(*(frecords[j]), sched_streams[j], j, events[j][event_ids[j]], seen, event_ids, j);

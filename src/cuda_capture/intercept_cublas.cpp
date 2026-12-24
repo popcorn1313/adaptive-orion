@@ -1,6 +1,45 @@
 /* Intercepts and overwrites CUBLAS calls */
 
 #include "intercept_temp.h"
+#include <cstdio>
+#include <cstdlib>
+#include <dlfcn.h>
+
+static auto get_real_cublas_sgemm() -> decltype(cublas_sgemm_func) {
+
+    static auto func = []() -> decltype(cublas_sgemm_func) {
+
+        void* symbol = dlsym(RTLD_NEXT, "cublasSgemm_v2");
+
+        if (symbol == nullptr) {
+
+            fprintf(stderr, "[cuBLAS] RTLD_NEXT failed, trying explicit library lookup\n");
+
+            void* lib = dlopen(
+                "/usr/local/lib/python3.10/dist-packages/nvidia/cublas/lib/libcublas.so.12",
+                RTLD_NOW | RTLD_LOCAL
+            );
+
+            if (lib == nullptr) {
+                fprintf(stderr, "[cuBLAS] dlopen failed: %s\n", dlerror());
+                abort();
+            }
+
+            symbol = dlsym(lib, "cublasSgemm_v2");
+        }
+
+        if (symbol == nullptr) {
+            fprintf(stderr, "[cuBLAS] Cannot resolve cublasSgemm_v2\n");
+            abort();
+        }
+
+        return reinterpret_cast<decltype(cublas_sgemm_func)>(symbol);
+
+    }();
+
+    return func;
+}
+
 
 cublasStatus_t cublasSgemm_v2(cublasHandle_t handle, cublasOperation_t transa, cublasOperation_t transb, int m, int n, int k, const float *alpha, const float *A, int lda, const float *B, int ldb, const float *beta, float *C, int ldc) {
 
@@ -41,11 +80,7 @@ cublasStatus_t cublasSgemm_v2(cublasHandle_t handle, cublasOperation_t transa, c
 	}
 	else {
 
-		if (cublas_sgemm_func==NULL) {
-			*(void **)(&cublas_sgemm_func) = dlsym(RTLD_NEXT, "cublasSgemm_v2");
-			assert(cublas_sgemm_func != NULL);
-		}
-		status = (*cublas_sgemm_func)(handle, transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc);
+		status = get_real_cublas_sgemm()(handle, transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc);
 		assert (status == CUBLAS_STATUS_SUCCESS);
 		DEBUG_PRINT("CUBLAS status is %d\n", status);
 
@@ -96,11 +131,7 @@ cublasStatus_t cublasSgemm(cublasHandle_t handle, cublasOperation_t transa, cubl
 	}
 	else {
 
-		if (cublas_sgemm_func==NULL) {
-			*(void **)(&cublas_sgemm_func) = dlsym(RTLD_NEXT, "cublasSgemm_v2");
-			assert(cublas_sgemm_func != NULL);
-		}
-		status = (*cublas_sgemm_func)(handle, transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc);
+		status = get_real_cublas_sgemm()(handle, transa, transb, m, n, k, alpha, A, lda, B, ldb, beta, C, ldc);
 		assert (status == CUBLAS_STATUS_SUCCESS);
 		DEBUG_PRINT("CUBLAS status is %d\n", status);
 
